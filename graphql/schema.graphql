@@ -1,0 +1,39 @@
+type Query {
+    books: [Book!]! @all
+    book(id: ID! @eq): Book @find
+}
+
+type Mutation {
+    createBook(input: CreateBookInput! @spread): Book! @create
+
+    updateBook(id: ID!, input: UpdateBookInput! @spread): Book! @update
+
+    deleteBook(id: ID! @eq): Book @delete
+}
+
+type Book {
+    id: ID!
+    title: String!
+    author: String!
+    category: String!
+    published_year: Int
+    available: Boolean!
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+input CreateBookInput {
+    title: String!
+    author: String!
+    category: String!
+    published_year: Int
+    available: Boolean
+}
+
+input UpdateBookInput {
+    title: String
+    author: String
+    category: String
+    published_year: Int
+    available: Boolean
+}
